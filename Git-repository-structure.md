@@ -55,19 +55,30 @@ Based on recommendation around granularity of repository, naming for a repositor
 * Name should be able to indicate the type of component the current repo represents. There are 3 primary type of components.
     * rest - A rest api that hands over writes to message bus and does reads synchronously.
     * enricher - A consumer downstream that enriches the message and pushes it back onto message bus
-    * <verb>-<common_noun> - A consumer that does an action represented by a verb like `index-complaint`, `send-email`, `send-sms`, `initiate-workflow` etc. This type of component/service may be a end of life-cyle for a message on the message bus or it may be forwarded ahead to multiple downstream components.
+    * _verb+common-noun_ - A consumer that does an action represented by a verb like `index-complaint`, `send-email`, `send-sms`, `initiate-workflow` etc. This type of component/service may be a end of life-cyle for a message on the message bus or it may be forwarded ahead to multiple downstream components.
 
-Few examples to elaborate on the scheme:
+Based on the guidelines, a naming scheme containing following elements might be a suitable choice:
 
-> 
+`<master/module_name>-<service-name>-<component-type>`
 
-Repository/Service Name convention: <module_name>-<service_name>-<service_type>
+Few examples to elaborate on the scheme that needs to be followed:
 
-Possible service types
+* Naming a service that provides boundary details as a stand alone service shared across modules. Has a REST api to fetch details and to create a new boundary.
+> master-boundary-service-rest
 
-* rest
-* consumer
-* 
+* A PGR module service that enriches boundary location on the seva request and pushes it downstream before it is used for assignment downstream.
+> pgr-boundary-info-enricher
 
+    Here `pgr` reflects that it is part of pgr module. `boundary-info` is an indication of that fact that it uses boundary service and `enricher` is to denote that it enriches the message and pushes it forward.
+
+* A PGR module rest service that ingests all read and write requests. Reads are synchronous and writes are pushed to message bus.
+> pgr-rest
+
+    Here `pgr` reflects that it is part of pgr module. `rest` is indication of that fact that it represents rest interface of the module.
+
+* A send sms service that is used across modules that takes a notification message and sends out a sms.
+> master-noitifications-send-sms
+
+    Here `master` reflects that it is a stand alone service used by modules. `notifications` is the module and `send-sms` is the capability it has. 
 
 ## Challenges to address - 
