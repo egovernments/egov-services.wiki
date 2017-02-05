@@ -16,12 +16,18 @@
 
 ### Versioning
 
-#### Froward compatibility
+#### Forward compatibility
 
 #### Backward compatibility
 
+### Sharing (Implicit vs Explicit)
+
 ### Metadata
 
+## Conventions
 
+### Naming fields
+
+### Managing versions
 
 
