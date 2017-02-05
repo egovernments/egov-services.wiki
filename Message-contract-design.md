@@ -1,6 +1,6 @@
 #Contract design
 
-This section talks about semantics and conventions that needs to be used in designing contracts across the modules. As we break down all modules into μ-services, it would be useful to have guiding conventions to ensure that structure and thinking reflects into each module consistently.
+This section talks about semantics and conventions that need to be used in designing contracts across the modules. As we break down all modules into μ-services, it would be useful to have guiding conventions to ensure that structure and thinking reflects into each module consistently.
 
 ## Existing Constraints
 
@@ -39,7 +39,7 @@ Currently, all services are being written in Java. This section will, therefore,
 
 #### Independent Consumer
 
-This is a consumer that exclusively consumes a message from another service. It is not responsible for delegating the message payload further to other downstream services. An example would be service that consumes "UserDetails" from UserService. User service may expose a REST endpoint to fetch details asynchronously. In an event, when consumer service is independent, the binding to contract published by User service should be loose and only on fields that are needed by the service. Any additional or missing fields should be ignored if they are not used by the consumer. An example to illustrate the intent.
+This is a consumer that exclusively consumes a message from another service. It is not responsible for delegating the message payload further to other downstream services. An example would be service that consumes "UserDetails" from UserService. User service may expose a REST endpoint to fetch details asynchronously. In an event, when consumer service is independent, the binding to contract published by User service should be loose and only in fields that are needed by the service. Any additional or missing fields should be ignored if they are not used by the consumer. An example to illustrate the intent.
 
 UserService JSON response contract
 ```
@@ -57,7 +57,7 @@ UserService JSON response contract
 }
 ```
 
-An indicative parsing of response by consumer using jackson JSON parser
+An indicative parsing of response by consumer using Jackson JSON parser
 ```
 public class UserResponse {
 
@@ -80,7 +80,7 @@ public class UserResponse {
 }
 ```
 
-In above parsing all the fields in the response contracts have been bound by a local deserialized object. If consumer is using only `name` and `username` fields in the previous objects then there is no need to bind to all the fields explicitly. The coupling for independent consumers need to be with the minimum needed subset.
+In above parsing, all the fields in the response contracts have been bound by a local deserialized object. If the consumer is using only `name` and `username` fields in the previous objects then there is no need to bind to all the fields explicitly. The coupling for independent consumers needs to be with the minimum needed subset.
 
 So a more flexible way to do this would be using Jackson JSON parser as follows:
 
@@ -98,45 +98,43 @@ public class UserResponse {
 }
 ```
 
-This would ensure that any changes or deletions to remaining fields go unnoticed and contracts remains forward compatible as long as the changes are not reflected on the fields that are being actively used. 
+This would ensure that any changes or deletions to remaining fields go unnoticed and contracts remain forward-compatible as long as the changes are not reflected in the fields that are being actively used. 
 
 #### Intermediary consumer
 
-We saw how contract association could be kept at a minimal subset. This is not neccessarily true when the consumer is an intermediary one. It means that there are more consumers downstream that rely on original message payload. By binding to a contract that subscribes to a subset of fields, you loose the information that is present as part of original message. Therefore, the binding cannot be with sub-set. Yet, if the binding is explicit then any change in contract affects everyone downstream. This would not be ideal.
+We saw how contract association could be kept at a minimal subset. This is not necessarily true when the consumer is an intermediary one. It means that there are more consumers downstream that rely on original message payload. By binding to a contract that subscribes to a subset of fields, you loose the information that is present as part of the original message. Therefore, the binding cannot be with sub-set. Yet, if the binding is explicit then any change in contract affects everyone downstream. This would not be ideal.
 
-In case of an intermediary consumer, the approach would be to deserialize the JSON as a `java.util.Map`. A secondary conversaion could be done from a Map to a statically typed object like `UserResponse`, however contents of the `java.util.Map` should be used to pass the message downstream. This would ensure that while individual consumers rely on specific fields in a contract, they are able to relay the information needed downstream. 
+In a case of an intermediary consumer, the approach would be to deserialize the JSON as a `java.util.Map`. A secondary conversion could be done from a Map to a statically typed object like `UserResponse`, however contents of the `java.util.Map` should be used to pass the message downstream. This would ensure that while individual consumers rely on specific fields in a contract, they are able to relay the information needed downstream. 
 
-The primary downside is that some of the Kafka consumer frameworks, which have a built in support for deserializing a message into an object directly, can't be used. Since they would lose information as part of that conversion. So deserialization would become a two step process, where Kafka consumers always return a `java.util.Map` and then a specific object is extracted from it for use. This trade off is worth having to be able to remain forward compatible with the implementation in future. 
+The primary downside is that some of the Kafka consumer frameworks, which have a built-in support for deserializing a message into an object directly, can't be used. Since they would lose information as part of that conversion. So deserialization would become a two-step process, where Kafka consumers always return a `java.util.Map` and then a specific object is extracted from it for use. This trade-off is worth having to be able to remain forward-compatible with the implementation in future. 
 
 ### Versioning
 
-Services publish contracts as a means to establish communication with consumers. Service versions are a reflection of evolution of contract. Internal changes in services that do not impact contract schema are not useful enough to version. A version is created when contract schema undergoes a modification.
+Services publish contracts as a means to establish communication with consumers. Service versions are a reflection of the evolution of contract. Internal changes in services that do not impact contract schema are not useful enough to version. A version is created when contract schema undergoes a modification.
 
 #### Forward compatibility
 
-Forward compatibility is an aspect of consumer contract that allows consumers to remain unaffected by contract schema changes in future that they do not consume.  We have already discussed two approaches in previous section to indicate how we must remain forward compatible for both independent consumers and intermediary consumers. 
+Forward compatibility is an aspect of a consumer contract that allows consumers to remain unaffected by contract schema changes in future that they do not consume.  We have already discussed two approaches in the previous section to indicate how we must remain forward-compatible for both independent consumers and intermediary consumers. 
 
-Jackson or any other JSON parser that allows for ignoring fields except the ones sepcified, will allow us to maintain forward compatibility.
+Jackson or any other JSON parser that allows for ignoring fields except the ones specified will allow us to maintain forward compatibility.
 
 #### Backward compatibility
 
-Backward compatibility refers to the ability to support past and present versions of contract together at the service end. Backward compatibility may consider immediate past version or multiple past version. It is hard to conceive the changes that would require backward compatibility. So it is essential that we focus on support attributes that would allow us to manage different versions in future. The most crucial of those is version. 
+Backward compatibility refers to the ability to support the past and present versions of contract together at the service end. Backward compatibility may consider immediate past version or multiple past version. It is hard to conceive the changes that would require backward compatibility. So it is essential that we focus on support attributes that would allow us to manage different versions in future. The most crucial of those is version. 
 
 It is therefore recommended that each payload contains "version" header in the payload so that it can be leveraged in future to manage different versions that need to co-exist. 
 
-How backward compatibility will be managed, will be done on case to case basis in future when the need arises. `Version` field will be used to distinguish payloads and act accordingly. 
+How backward compatibility will be managed, will be done on a case to case basis in future when the need arises. `Version` field will be used to distinguish payloads and act accordingly. 
 
-### Sharing (Implicit vs Explicit)
+### Publishing contracts
 
+It is important to be able to communicate schema changes between different services. A combination of convention and tooling can make this a standard and reliable process in our architecture. All services should publish their payload schema definitions in root level `contract` folder. This can be generated using JSON schema specification [here](http://json-schema.org/) and available tools. The contracts should be versioned and available across all versions to consumers.
 
+Each consumer can pull down a schema definition and ensure that based on their binding needs, the contract is still valid. These checks could be set up as part of unit testing for all the contracts across services that are consumed. Once a test fails, it indicates a breaking change and could prompt the team to either upgrade or manage contract dependencies accordingly.
 
-### Metadata
+## JSON Payload Conventions
 
-
-
-## Conventions
-
-To ensure that we have all JSON payloads produced and consumed consistently, following style guide should be mandated. This has been derived from the original JSON style-guide published by google [here](https://google.github.io/styleguide/jsoncstyleguide.xml).
+To ensure that we have all JSON payloads produced and consumed consistently, following style guide should be mandated. This has been derived from the original JSON style guide published by google [here](https://google.github.io/styleguide/jsoncstyleguide.xml).
 
 ### General guidelines
 
@@ -161,5 +159,3 @@ To ensure that we have all JSON payloads produced and consumed consistently, fol
 * Dates should be formatted as recommended by RFC 3339.
 * Time durations should be formatted as recommended by ISO 8601.
 * Latitudes/Longitudes should be formatted as recommended by ISO 6709.
-
-
