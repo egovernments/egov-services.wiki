@@ -76,14 +76,37 @@ public class UserResponse {
     @JSONProperty("address")
     private String address;
 
-    // getters have been ommitted...
+    // getters have been omitted...
 }
-
 ```
 
+In above parsing all the fields in the response contracts have been bound by a local deserialized object. If consumer is using only `name` and `username` fields in the previous objects then there is no need to bind to all the fields explicitly. The coupling for independent consumers need to be with the minimum needed subset.
 
+So a more flexible way to do this would be using Jackson JSON parser as follows:
+
+```
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class UserResponse {
+
+    @JSONProperty("name")
+    private String name;
+
+    @JSONProperty("username")
+    private String username;
+
+    // getters have been omitted...
+}
+```
+
+This would ensure that any changes or deletions to remaining fields go unnoticed and contracts remains forward compatible as long as the changes are not reflected on the fields that are being actively used. 
 
 #### Intermediary consumer
+
+We saw how contract association could be kept at a minimal subset. This is not neccessarily true when the consumer is an intermediary one. It means that there are more consumers downstream that rely on original message payload. By binding to a contract that subscribes to a subset of fields, you loose the information that is present as part of original message. Therefore, the binding cannot be with sub-set. Yet, if the binding is explicit then any change in contract affects everyone downstream. This would not be ideal.
+
+In case of an intermediary consumer, the approach would be to deserialize the JSON as a `java.util.Map`. A secondary conversaion could be done from a Map to a statically typed object like `UserResponse`, however contents of the `java.util.Map` should be used to pass the message downstream. This would ensure that while individual consumers rely on specific fields in a contract, they are able to relay the information needed downstream. 
+
+The primary downside is that some of the Kafka consumer frameworks, which have a built in support for deserializing a message into an object directly, can't be used. Since they would lose information as part of that conversion. So deserialization would become a two step process, where Kafka consumers always return a `java.util.Map` and then a specific object is extracted from it for use. This trade off is worth having to be able to remain forward compatible with the implementation in future. 
 
 ### Versioning
 
