@@ -13,11 +13,21 @@ Before we dive deeper into the conventions, it would be useful to be cognizant o
 
 ## Communication channel types
 
-
+We have two distinct channels via which the individual services in our infrastructure communicate. It is important to build the differentiation between both. 
 
 ### REST services
 
+REST services are one of the two entry points that are exposed in our architecture by different services both for internal and external consumers like desktop or mobile. While most REST endpoints will be consumed by external consumers, some services like Boundary service, which happens to be a stand alone service may expose an endpoint that can be used by other internal services to retrieve data synchronously. 
+
+In most REST services, the control of the payload downstream lies with the producer of the message. It may or may not have defined REST call payload as the contract for all the consumers downstream. If payload structure is not the same downstream, producer in REST API will consume incoming request and produce a message that is compliant with the payload contract on a specific message bus.
+
 ### Message bus
+
+This is second of two dominant communication channel between services in the system. Most of the consumers are internal on this channel. However, the distinctive aspect is that each consumer within a module will only enrich/alter state in a message but will rarely modify the schema of the message for services downstream, as long as they are within the same module. 
+
+A service downstream that lies outside a module, may have published a completely separate contract and in instances like that, a consumer holds the responsibility of transforming and publishing new message. 
+
+This distinction is important to note as it would have a resulting impact on how messages are deserialized as we will observe in the section below.
 
 ## Contract properties
 
