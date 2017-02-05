@@ -52,7 +52,14 @@ Based on recommendation around granularity of repository, naming for a repositor
 
 * Name for a repository is same as that for a service.
 * Name should be able to indicate a module association if any. For independent services like user authentication this can be ignored. 
-* Name should be able to indicate 
+* Name should be able to indicate the type of component the current repo represents. There are 3 primary type of components.
+    * rest - A rest api that hands over writes to message bus and does reads synchronously.
+    * enricher - A consumer downstream that enriches the message and pushes it back onto message bus
+    * <verb>-<common_noun> - A consumer that does an action represented by a verb like `index-complaint`, `send-email`, `send-sms`, `initiate-workflow` etc. This type of component/service may be a end of life-cyle for a message on the message bus or it may be forwarded ahead to multiple downstream components.
+
+Few examples to elaborate on the scheme:
+
+> 
 
 Repository/Service Name convention: <module_name>-<service_name>-<service_type>
 
