@@ -128,12 +128,38 @@ How backward compatibility will be managed, will be done on case to case basis i
 
 ### Sharing (Implicit vs Explicit)
 
+
+
 ### Metadata
+
+
 
 ## Conventions
 
-### Naming fields
+To ensure that we have all JSON payloads produced and consumed consistently, following style guide should be mandated. This has been derived from the original JSON style-guide published by google [here](https://google.github.io/styleguide/jsoncstyleguide.xml).
 
-### Managing versions
+### General guidelines
+
+* No comments in JSON payload
+* Use double quotes only
+
+### Property naming
+
+* Choose meaningful property maps
+* Arrays should have plural property names. All other should be singular.
+* Avoid naming conflicts
+* Naming should be done only in cameCase with the first alphabet in lower case. E.g. `apiVersion`, `magicField`, `key` etc.
+
+### Property value guidelines
+
+* Values must be Unicode booleans, numbers, strings, objects, arrays, or null.
+* Consider removing null values
+* Enums should be sent as strings
+
+### Property value data types format
+
+* Dates should be formatted as recommended by RFC 3339.
+* Time durations should be formatted as recommended by ISO 8601.
+* Latitudes/Longitudes should be formatted as recommended by ISO 6709.
 
 
