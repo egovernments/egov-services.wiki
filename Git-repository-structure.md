@@ -40,6 +40,9 @@ Since single service repo distributes the consensus that who will own database c
 /repo
     /src
     /test
+    /contract
+        contract.yml
+        payload_def.schema
     /shared
     /libs
     /out
