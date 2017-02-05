@@ -1,5 +1,8 @@
 #Service structure
 
+![TypicalModuleServicesStructure](https://github.com/egovernments/pgr-services/blob/master/wikidata/assets/TypicalModuleStructure.png)
+
+
 #Thing to cover in document
 
 * Producers and Consumers architecture
