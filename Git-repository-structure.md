@@ -32,6 +32,8 @@ One of the key aspects to consider is to whether keep source code managed togeth
 
 We should manage code at a granularity of a service. Shared libs, if any, should be published via build tools like maven with explicit version dependency specified in pom/build files. While this would mean that functional/behavior testing requires more setup and rigor, it would allow for a granularity of deployment that is service level. Multiple versions can be deployed without being polluted by commits from other services and can be rolled out in an independent manner. This is more in line with long-term vision and while it requires more effort, it prevents coupling and other anti-patterns from occurring. It would also allow for a datastore separation as a next logical step.  
 
+Since single service repo distributes the consensus that who will own database creation and migration, we will fallback on conventions and mandate that the RESTful interface exposed by the module will be used for all table creation and schema migrations until db is isolated by individual services. 
+
 ## Repo structure
 
 ```
@@ -41,6 +43,9 @@ We should manage code at a granularity of a service. Shared libs, if any, should
     /shared
     /libs
     /out
+    /db
+        /migrations
+        /seed
     pom.xml
     Dockerfile
     service.properties
@@ -81,4 +86,8 @@ Few examples to elaborate on the scheme that needs to be followed:
 
     Here `master` reflects that it is a stand alone service used by modules. `notifications` is the module and `send-sms` is the capability it has. 
 
-## Challenges to address - 
+## Challenges to address in future
+
+* If there are more components types, we would need to identify them and incorporate into our naming conventions without disruption existing scheme too much. 
+* An implementation of continuous delivery for a single service across different environments may highlight additional challenges that we would need to solve as we move ahead. A lot of thinking is based on certain assumptions around how CI and CD will be done with kubernetes. The deployment section may attempt to address some of the challenges that may occur in the rollout process.
+* Grouping database migrations in REST interface of the module would mean that any changes done to database for a service would need a rollout for the REST interface as well. This may be an acceptable tradeoff until we have truly isolated data stores for all the services.
