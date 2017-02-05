@@ -31,9 +31,57 @@ This distinction is important to note as it would have a resulting impact on how
 
 ## Contract properties
 
+Some features that we need to standardize across module to promote consistency around how each module deals with payload contracts for both REST and message bus consumers. 
+
 ### Serialization/DeSerialization
 
-#### Direct Consumer
+Currently, all services are being written in Java. This section will, therefore, focus on specific technology choice and will talk about how serialization/de-serialization will be managed for two types of consumers. 
+
+#### Independent Consumer
+
+This is a consumer that exclusively consumes a message from another service. It is not responsible for delegating the message payload further to other downstream services. An example would be service that consumes "UserDetails" from UserService. User service may expose a REST endpoint to fetch details asynchronously. In an event, when consumer service is independent, the binding to contract published by User service should be loose and only on fields that are needed by the service. Any additional or missing fields should be ignored if they are not used by the consumer. An example to illustrate the intent.
+
+UserService JSON response contract
+```
+{
+    "metadata": {
+        "ver":1,
+        "ts":"2017-01-23T18:25:43.511Z"
+    },
+    "user": {
+        "name": "Manjari",
+        "username": "manjaris@maildrop.cc"
+        "age": 32,
+        "address": "palace grounds, bangalore, 560100"
+    }
+}
+```
+
+An indicative parsing of response by consumer using jackson JSON parser
+```
+public class UserResponse {
+
+    @JSONProperty("metadata")
+    private RequestInfo metadata;
+
+    @JSONProperty("name")
+    private String name;
+
+    @JSONProperty("username")
+    private String username;
+
+    @JSONProperty("name")
+    private Intger age;
+
+    @JSONProperty("address")
+    private String address;
+
+    // getters have been ommitted...
+}
+
+```
+
+
 
 #### Intermediary consumer
 
