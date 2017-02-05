@@ -110,9 +110,21 @@ The primary downside is that some of the Kafka consumer frameworks, which have a
 
 ### Versioning
 
+Services publish contracts as a means to establish communication with consumers. Service versions are a reflection of evolution of contract. Internal changes in services that do not impact contract schema are not useful enough to version. A version is created when contract schema undergoes a modification.
+
 #### Forward compatibility
 
+Forward compatibility is an aspect of consumer contract that allows consumers to remain unaffected by contract schema changes in future that they do not consume.  We have already discussed two approaches in previous section to indicate how we must remain forward compatible for both independent consumers and intermediary consumers. 
+
+Jackson or any other JSON parser that allows for ignoring fields except the ones sepcified, will allow us to maintain forward compatibility.
+
 #### Backward compatibility
+
+Backward compatibility refers to the ability to support past and present versions of contract together at the service end. Backward compatibility may consider immediate past version or multiple past version. It is hard to conceive the changes that would require backward compatibility. So it is essential that we focus on support attributes that would allow us to manage different versions in future. The most crucial of those is version. 
+
+It is therefore recommended that each payload contains "version" header in the payload so that it can be leveraged in future to manage different versions that need to co-exist. 
+
+How backward compatibility will be managed, will be done on case to case basis in future when the need arises. `Version` field will be used to distinguish payloads and act accordingly. 
 
 ### Sharing (Implicit vs Explicit)
 
