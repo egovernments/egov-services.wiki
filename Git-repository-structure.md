@@ -32,9 +32,27 @@ One of the key aspects to consider is to whether keep source code managed togeth
 
 We should manage code at a granularity of a service. Shared libs, if any, should be published via build tools like maven with explicit version dependency specified in pom/build files. While this would mean that functional/behavior testing requires more setup and rigor, it would allow for a granularity of deployment that is service level. Multiple versions can be deployed without being polluted by commits from other services and can be rolled out in an independent manner. This is more in line with long-term vision and while it requires more effort, it prevents coupling and other anti-patterns from occurring. It would also allow for a datastore separation as a next logical step.  
 
+## Repo structure
+
+```
+/repo
+    /src
+    /test
+    /shared
+    /libs
+    /out
+    pom.xml
+    Dockerfile
+    service.properties
+```
+
 ## Repo naming conventions
 
-Based on recommendation around granularity of repository, naming for a repository should be standardized so that logical inferences can be made from name itself and grouping of services is done by virtue of naming conventions. Here is the proposed naming considerations.
+Based on recommendation around granularity of repository, naming for a repository should be standardized so that logical inferences can be made from name itself and grouping of services is done by virtue of naming conventions. Here are the proposed naming considerations.
+
+* Name for a repository is same as that for a service.
+* Name should be able to indicate a module association if any. For independent services like user authentication this can be ignored. 
+* Name should be able to indicate 
 
 Repository/Service Name convention: <module_name>-<service_name>-<service_type>
 
