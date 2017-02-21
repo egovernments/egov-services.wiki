@@ -22,8 +22,8 @@
     <version>1.0.3.RELEASE</version>
     <extensions>true</extensions>
     <configuration>
-        <baseClassForTests>org.egov.web.controller.CrnBase</baseClassForTests>
-    </configuration>
+	    <packageWithBaseClasses>org.egov.contract</packageWithBaseClasses>
+	</configuration>
 </plugin>
 ```
 
