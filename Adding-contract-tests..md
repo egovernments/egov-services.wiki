@@ -1,0 +1,41 @@
+# Steps to add contract testing
+## Producer Side
+
+### 1) Add Spring Cloud Contract dependency.
+
+```xml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+	<artifactId>spring-cloud-starter-contract-verifier</artifactId>
+	<version>1.0.3.RELEASE</version>
+	<scope>test</scope>
+</dependency>
+```
+
+### 2) Create the stub definition for the endpoint.
+All stub definitions should go in ```src/test/resources/contracts/``` directory. For example ```src/test/resources/contracts/shouldGenerateCrn.groovy```.
+```groovy
+package contracts
+
+import org.springframework.cloud.contract.spec.Contract
+
+Contract.make {
+    request {
+        method 'GET'
+        url '/crn'
+        headers {
+            contentType('application/json')
+        }
+    }
+
+    response {
+        status 200
+        body([
+               value: '00056-2017-PD'
+        ])
+        headers {
+            contentType('application/json')
+        }
+    }
+}
+```
