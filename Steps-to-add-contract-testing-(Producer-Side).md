@@ -1,6 +1,3 @@
-# Steps to add contract testing
-## Producer Side
-
 #### 1) Add ```spring-cloud-starter-contract-verifier``` dependency in ```pom.xml```.
 
 ```xml
