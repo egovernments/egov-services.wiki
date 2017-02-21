@@ -2,7 +2,7 @@
 # Steps to add contract testing
 ## Producer Side
 
-### 1) Add ```spring-cloud-starter-contract-verifier``` dependency in ```pom.xml```.
+#### 1) Add ```spring-cloud-starter-contract-verifier``` dependency in ```pom.xml```.
 
 ```xml
 <dependency>
@@ -13,7 +13,7 @@
 </dependency>
 ```
 
-### 2) Add ```spring-cloud-contract-maven-plugin``` to ```pom.xml```.
+#### 2) Add ```spring-cloud-contract-maven-plugin``` to ```pom.xml```.
 
 ```xml
 <plugin>
@@ -27,7 +27,7 @@
 </plugin>
 ```
 
-### 3) Create the stub definition for the endpoint.
+#### 3) Create the stub definition for the endpoint.
 All stub definitions should go in ```src/test/resources/contracts/``` directory. For example ```src/test/resources/contracts/shouldGenerateCrn.groovy```.
 ```groovy
 package contracts
