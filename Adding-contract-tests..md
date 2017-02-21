@@ -56,6 +56,9 @@ Contract.make {
 ```
 
 #### 4) Add ```ContractVerifierBase.java``` class
+This file should be in ```/src/test/java/org/egov/contract/ContractVerifierBase.java```. For more about how to arrange the base classes read [this part](https://cloud.spring.io/spring-cloud-contract/spring-cloud-contract.html#_different_base_classes_for_contracts) from ```Spring Cloud Contract``` docs. The following paragraph is taken from the offical docs.
+
+>The convention is such that if you have a contract under e.g. ```src/test/resources/contract/foo/bar/baz/``` and provide the value of the ```packageWithBaseClasses``` property to ```com.example.base``` then we will assume that there is a ```BarBazBase``` class under ```com.example.base package```. In other words we take last two parts of package if they exist and form a class with a Base suffix. Takes precedence over baseClassForTests. Example of usage in the contracts closure:
 
 ```java
 package org.egov.contract;
