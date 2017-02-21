@@ -1,4 +1,3 @@
-⚠️ Work in progress ⚠️ 
 # Steps to add contract testing
 ## Producer Side
 
