@@ -92,3 +92,26 @@ public class ContractVerifierBase {
 
 }
 ```
+
+#### 5) Generate stubs jar
+
+```sh
+mvn clean package
+```
+
+This will generate ```your-project-name-version-SNAPSHOT-stubs.jar```
+
+#### 6) Add steps to deploy the jar to Nexus
+
+Add the following to the ```pom.xml```
+```xml
+<distributionManagement>
+	<snapshotRepository>
+	    <id>repo.egovernments.org</id>
+		<name>eGov ERP Snapshots Repository</name>
+		<url>http://repo.egovernments.org/nexus/content/repositories/snapshots/</url>
+	</snapshotRepository>
+</distributionManagement>
+```
+
+Refer [settings.xml](https://github.com/egovernments/pgr-services/blob/master/pgr-crn-generation/settings.xml) and [build.wkflo](https://github.com/egovernments/pgr-services/blob/master/pgr-crn-generation/build.wkflo) from ```pgr-crn-generation``` and add them to your project.
