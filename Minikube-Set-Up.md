@@ -3,7 +3,7 @@
 2. Get access to https://github.com/egovernments/k8s-aws
 
 3. Clone https://github.com/egovernments/k8s-aws
-   `git clone https://github.com/egovernments/k8s-aws`
+   * `git clone https://github.com/egovernments/k8s-aws`
 
 4. Start minikube
    `minikube start`
