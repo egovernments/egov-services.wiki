@@ -1,12 +1,12 @@
 ### Story development checklist
 
 1. Verify PMD violations are fixed.
-2. Code and configuration changes pushed to master branch has to be tested on Dev environment
+2. Code and configuration changes pushed to master branch must be tested on Dev environment
  before story/task is marked as "development complete".
-3. Code review has to be done before the story is marked as "development complete".
-4. Inform devOps members if the story involves changes to configuration entries that 
+3. Inform devOps members if the story involves changes to configuration entries that 
 would differ on environments.
-5. Always rebase your local commits before pushing to master. GIT history should preferably be linear.
+4. Always rebase your local commits before pushing to master branch. GIT history should preferably be kept linear.
+5. Code review has to be done with the tech lead before the story is marked as "development complete".
   
 ### Automated testing checklist
 
