@@ -6,7 +6,8 @@
 3. Inform devOps members if the story involves changes to configuration entries that 
 would differ on environments.
 4. Always rebase your local commits before pushing to master branch. GIT history should preferably be kept linear.
-5. Code review has to be done with the tech lead before the story is marked as "development complete".
+5. Ensure the Jenkins job goes green after commits have been checked in.
+6. Code review has to be done with the tech lead before the story is marked as "development complete".
   
 ### Automated testing checklist
 
