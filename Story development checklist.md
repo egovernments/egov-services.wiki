@@ -1,4 +1,5 @@
-###Story development checklist
+### Story development checklist
+
 1. Add necessary unit and integration tests.
 2. Verify PMD violations are fixed.
 3. Code and configuration changes pushed to master has to be tested on Dev environment
@@ -8,7 +9,8 @@
 would differ on environments.
 6. Always rebase your local commits before pushing to master. GIT history should preferably be linear.
   
-###Automated testing checklist
+### Automated testing checklist
+
 1. For tasks involving code changes ensure both negative and positive test cases are written.
 2. Bug fixes must also include test cases.
 
