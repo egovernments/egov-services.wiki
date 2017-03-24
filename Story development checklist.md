@@ -13,4 +13,4 @@ would differ on environments.
 
 1. For tasks involving code changes ensure both negative and positive test cases are written.
 2. Bug fixes must also include test cases.
-
+3. Tests cases must be written before pushing code to master branch.
