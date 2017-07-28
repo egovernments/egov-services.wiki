@@ -11,6 +11,6 @@ HTTP services and/or Kafka.
 
 
 ## Endpoint URI conventions
-* Create (POST) request <context-path>/<entity-name>/v<version-number>/_create
-* Update (PUT) request <context-path>/<entity-name>/v<version-number>/_update
-* Retrieval (GET) request <context-path>/<entity-name>/v<version-number>/_search
+* Create (POST) request /<context-path>/<entity-name>/v<version-number>/_create
+* Update (PUT) request /<context-path>/<entity-name>/v<version-number>/_update
+* Retrieval (GET) request /<context-path>/<entity-name>/v<version-number>/_search
